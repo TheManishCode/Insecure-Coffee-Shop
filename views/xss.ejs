@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<h1>Stored Cross-Site Scripting (XSS)</h1>
+
+<div class="form-container">
+    <h2>Leave a Comment</h2>
+    <form action="/xss/comment" method="POST">
+        <textarea name="content" placeholder="Your comment..."></textarea>
+        <button type="submit">Submit</button>
+    </form>
+    <p>Try submitting a comment with the following code: <code>&lt;script&gt;alert('XSS Attack!');&lt;/script&gt;</code></p>
+</div>
+
+<div class="demo-container">
+    <!-- Vulnerable Comments -->
+    <div class="comments-section">
+        <h2>Vulnerable Comments</h2>
+        <div class="comment-box">
+            <% comments.forEach(comment => { %>
+                <div class="comment"><%- comment.content %></div>
+            <% }) %>
+        </div>
+    </div>
+
+    <!-- Secure Comments -->
+    <div class="comments-section">
+        <h2>Secure Comments</h2>
+        <div class="comment-box">
+            <% comments.forEach(comment => { %>
+                <div class="comment"><%= comment.content %></div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+<div class="explanation">
+    <h2>What is Stored XSS?</h2>
+    <p>Stored Cross-Site Scripting (XSS) occurs when an application stores user-provided data and then displays it back to other users without properly sanitizing it. An attacker can inject malicious scripts into the database, which are then executed in the browsers of other users who view the page.</p>
+
+    <h3>The Vulnerable Code</h3>
+    <p>The vulnerable comments section retrieves comments from the database and renders them directly into the HTML. The <code>&lt;%- ... %&gt;</code> EJS tag outputs the raw, unescaped data, allowing any stored scripts to execute.</p>
+    <pre><code>&lt;% comments.forEach(comment => { %&gt;
+    &lt;div class="comment"&gt;&lt;%- comment.content %&gt;&lt;/div&gt;
+&lt;% }) %&gt;</code></pre>
+    
+    <h3>The Secure Code</h3>
+    <p>The secure comments section sanitizes the comments before rendering them. In this case, we replace HTML special characters like <code>&lt;</code> and <code>&gt;</code> with their corresponding HTML entities (<code>&amp;lt;</code> and <code>&amp;gt;</code>). This prevents the browser from interpreting the injected code as actual HTML and script.</p>
+    <p>Alternatively, using the EJS tag <code>&lt;%= ... %&gt;</code> which performs escaping by default would also prevent this vulnerability.</p>
+    <pre><code>function sanitize(text) {
+    return text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}</code></pre>
+</div>
+
+<%- include('partials/footer') %>

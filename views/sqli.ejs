@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<h1>SQL Injection Demonstration</h1>
+
+<div class="demo-container">
+    <!-- Vulnerable Form -->
+    <div class="form-container">
+        <h2>Vulnerable Login</h2>
+        <form action="/sqli/login-vulnerable" method="POST">
+            <input type="text" name="username" placeholder="Username">
+            <input type="password" name="password" placeholder="Password">
+            <button type="submit">Login</button>
+        </form>
+        <p>Try logging in with the username <code>' OR 1=1 --</code> and any password.</p>
+    </div>
+
+    <!-- Secure Form -->
+    <div class="form-container">
+        <h2>Secure Login</h2>
+        <form action="/sqli/login-secure" method="POST">
+            <input type="text" name="username" placeholder="Username">
+            <input type="password" name="password" placeholder="Password">
+            <button type="submit">Login</button>
+        </form>
+         <p>Try the same SQL injection attack here. It won't work.</p>
+    </div>
+</div>
+
+<% if (result) { %>
+    <div class="result-box">
+        <h3>Result:</h3>
+        <p><%= result %></p>
+        <h3>Executed Query:</h3>
+        <code><%= query %></code>
+    </div>
+<% } %>
+
+<div class="explanation">
+    <h2>What is SQL Injection?</h2>
+    <p>SQL Injection (SQLi) is a type of security vulnerability that allows an attacker to interfere with the queries that an application makes to its database. It generally allows an attacker to view data that they are not normally able to retrieve.</p>
+    
+    <h3>The Vulnerable Code</h3>
+    <p>The vulnerable login form constructs a SQL query by concatenating user input directly into the query string. An attacker can input malicious SQL code to alter the query's logic.</p>
+    <pre><code>const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;</code></pre>
+    
+    <h3>The Secure Code</h3>
+    <p>The secure login form uses parameterized queries (prepared statements). The database driver treats the user input as data, not as part of the SQL command. This prevents any malicious SQL from being executed.</p>
+    <pre><code>const query = `SELECT * FROM users WHERE username = ? AND password = ?`;
+db.get(query, [username, password], ...);</code></pre>
+</div>
+
+<%- include('partials/footer') %>

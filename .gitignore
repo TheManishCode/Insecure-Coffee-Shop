@@ -1,0 +1,4 @@
+node_modules
+database/secure-coffee.db
+*.log
+project-log.md
