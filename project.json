@@ -1,0 +1,26 @@
+{
+  "title": "SecureDev Coffee — Security Education Platform",
+  "description": "A multi-page educational web application designed to demonstrate common web security vulnerabilities. It provides interactive, side-by-side comparisons of vulnerable and secure coding patterns for SQL Injection and Stored Cross-Site Scripting (XSS).",
+  "categories": [
+    "secumilate"
+  ],
+  "status": "completed",
+  "priority": 2,
+  "tags": [
+    "security-education",
+    "vulnerability-demonstration",
+    "SQL-injection",
+    "XSS",
+    "interactive-learning"
+  ],
+  "techStack": [
+    "Node.js",
+    "Express.js",
+    "SQLite",
+    "EJS",
+    "JavaScript",
+    "CSS"
+  ],
+  "type": "project",
+  "visibility": true
+}
